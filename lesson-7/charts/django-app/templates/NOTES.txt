@@ -1,0 +1,7 @@
+Застосунок {{ .Release.Name }} розгорнуто.
+
+Зовнішня адреса (з'явиться за 1-3 хв):
+  kubectl get svc {{ include "django-app.fullname" . }} -w
+
+Стан автоскейлера:
+  kubectl get hpa {{ include "django-app.fullname" . }}

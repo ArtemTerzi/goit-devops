@@ -1,0 +1,41 @@
+replicaCount: 2
+
+image:
+  # Replace with your ECR repository URL from `terraform output ecr_repository_url`
+  repository: 0123456789012.dkr.ecr.eu-central-1.amazonaws.com/lesson-7-django
+  tag: 'latest'
+  pullPolicy: Always
+
+containerPort: 8000
+
+# --- Service ---
+service:
+  type: LoadBalancer
+  port: 80
+  targetPort: 8000
+
+  # --- Resources (requests are required for HPA: % is calculated from requests.cpu) ---
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+# --- ConfigMap: environment variables, migrated from topic 4 (docker-compose) ---
+config:
+  DJANGO_DEBUG: 'True'
+  DJANGO_ALLOWED_HOSTS: '*'
+  APP_ENV: 'eks'
+  POSTGRES_DB: 'mydatabase'
+  POSTGRES_USER: 'myuser'
+  POSTGRES_PASSWORD: 'mypassword'
+  POSTGRES_HOST: ''
+  POSTGRES_PORT: '5432'
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70

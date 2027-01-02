@@ -22,3 +22,8 @@ variable "vpc_name" {
   description = "Назва VPC для тегів"
   type        = string
 }
+
+variable "cluster_name" {
+  description = "Назва EKS-кластера (для тегів підмереж, за якими Kubernetes шукає, де створювати LoadBalancer)"
+  type        = string
+}
